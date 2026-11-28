@@ -13,3 +13,4 @@
 {"at":"2026-11-28T00:03:38.502Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
 {"at":"2026-11-28T14:53:09.461Z","line":"funding","decision":"posted","reason":"post 2126690865871569024","numbers":{"hi":43.094732400000005,"lo":-545.115966,"listed":1}}
 {"at":"2026-11-28T14:53:09.461Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-11-28T16:50:20.509Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
