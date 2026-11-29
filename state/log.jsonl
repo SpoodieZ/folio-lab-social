@@ -16,3 +16,4 @@
 {"at":"2026-11-28T16:50:20.509Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2026-11-28T20:55:51.915Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
 {"at":"2026-11-28T22:29:17.306Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
+{"at":"2026-11-29T16:54:46.706Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
