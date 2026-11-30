@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-11-29T20:59:25.668Z",
+ "savedAt": "2026-11-30T14:38:29.913Z",
  "markets": [
   {
    "index": 1,
@@ -1518,8 +1518,23 @@
    "name": "STRC",
    "delisted": false,
    "everLive": true
+  },
+  {
+   "index": 254,
+   "name": "DELL",
+   "delisted": false,
+   "everLive": true
   }
  ],
  "pending": [],
- "sent": []
+ "sent": [
+  {
+   "kind": "new",
+   "names": [
+    "DELL"
+   ],
+   "at": "2026-11-30T14:38:29.913Z",
+   "postId": "2127412001991475428"
+  }
+ ]
 }
