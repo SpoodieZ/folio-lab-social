@@ -26,3 +26,5 @@
 {"at":"2026-12-01T09:30:59.955Z","line":"up","decision":"dry-run","reason":"built, nothing posted; see out/2026-12-01-0930-up","numbers":{"listed":5,"top":19},"warns":[]}
 {"at":"2026-12-01T10:00:55.739Z","line":"up","decision":"posted","reason":"post 2127704487821250836","numbers":{"listed":5,"top":26.53}}
 {"at":"2026-12-01T10:00:55.739Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-01T14:01:02.715Z","line":"funding","decision":"posted","reason":"post 2127764915268333819","numbers":{"hi":10.95,"lo":-261.854358,"listed":2}}
+{"at":"2026-12-01T14:01:02.715Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
