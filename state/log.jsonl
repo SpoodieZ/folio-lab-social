@@ -39,3 +39,4 @@
 {"at":"2026-12-02T14:30:52.576Z","line":"funding","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
 {"at":"2026-12-02T14:31:04.974Z","line":"draft:epoch-rule","decision":"dry-run","reason":"checked, nothing posted (257 characters, image 148732 bytes)"}
 {"at":"2026-12-02T14:31:57.577Z","line":"draft:epoch-rule","decision":"posted","reason":"post 2128135082707747176"}
+{"at":"2026-12-02T15:01:08.615Z","line":"funding","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
