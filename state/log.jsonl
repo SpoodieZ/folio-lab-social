@@ -43,3 +43,4 @@
 {"at":"2026-12-02T16:00:32.841Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-02T16:33:32.577Z","line":"down","decision":"error","reason":"market data did not load (only 0 markets)"}
 {"at":"2026-12-02T16:33:33.163Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
+{"at":"2026-12-02T17:01:09.286Z","line":"down","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
