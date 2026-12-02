@@ -82,3 +82,6 @@ X tính tiền theo lần gọi: tạo bài **$0.015**, tạo bài **có link $0
 
 ## Các file
 `run.mjs` (chạy một tuyến: `funding`, `up`, `down`, `new`) · `config.json` · `lib/lines.mjs` (dựng bài tuyến 1 và 2, chuyển từ `tools/social`) · `lib/newmarkets.mjs` (dữ liệu, chữ, ảnh của tuyến 3; công cụ thủ công cũng dùng file này) · `lib/line_new.mjs` (luồng tự động của tuyến 3) · `lib/guard.mjs` (khi nào được đăng) · `lib/check.mjs` (luật viết) · `lib/x.mjs` (gọi X API) · `lib/browser.mjs` (Chrome ẩn vẽ ảnh bằng chính mã của trang web) · `state/` (đã đăng gì, nhật ký) · `.github/workflows/social.yml` (lịch) · `test.mjs`.
+
+## Hand-made drafts (post-draft workflow)
+A one-off post lives in `drafts/<name>/` as `post.txt`, `card.png` and `alt.txt`. It is posted only when you start the **post-draft** workflow by hand (Actions tab, or `gh workflow run post-draft.yml -f draft=<name> -f dry=false`), and only once: `state/drafts.json` remembers it. With `dry` left on (the default) it only checks the draft. It uses the same writing rules as the automatic lines, plus X's limit of one cashtag per post, and it never posts a reply (add the link by hand). It posts only while `SOCIAL_MODE` is `live`.

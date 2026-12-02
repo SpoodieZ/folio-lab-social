@@ -11,6 +11,7 @@ import { tick } from "./tick.mjs";
 import { oauth1Header } from "./lib/x.mjs";
 import { decide, recordPost, plannedOffset } from "./lib/guard.mjs";
 import { lint, xLen } from "./lib/check.mjs";
+import { runDraft } from "./lib/draft.mjs";
 let n = 0; const t = (name, fn) => { try { fn(); n++; console.log("ok  ", name); } catch (e) { console.log("FAIL", name, "\n    ", e.message); process.exitCode = 1; } };
 
 t("OAuth 1.0a signature matches X's documented example", () => {
@@ -247,5 +248,39 @@ await ta("line 3: reopened market gets the BACK post", async () => {
   const w = rig(); rigs.push(w); await w.run(hour(1)); w.cur = BASE.map(m => m.index === 5 ? { ...m, delisted: true } : m); await w.run(hour(2)); w.cur = BASE; await w.run(hour(3));
   assert.equal(w.posts.length, 2); assert.match(w.posts[1].text, /A MARKET IS BACK ON TXFLOW/);
 });
+// ---- hand-made drafts (lib/draft.mjs): posted only on request, once, with the same writing rules and X's one-cashtag limit
+const drigs = [];
+const draftRig = (over = {}) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "draft-")), d = path.join(dir, "drafts", "demo"); drigs.push(dir); fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "post.txt"), over.text ?? "TXFLOW EPOCH 7 POINTS ARE IN.\n\nRule of the week.\n\nNot financial advice.\n");
+  if (!over.noAlt) fs.writeFileSync(path.join(d, "alt.txt"), "Card. Independent tool, not financial advice.\n");
+  fs.writeFileSync(path.join(d, "card.png"), Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(100)]));
+  const calls = [], logs = [], x = { uploadImage: async png => { calls.push("upload " + png.length); return "m1"; }, setAlt: async (id, a) => { calls.push("alt " + id + " " + a); }, post: async o => { if (over.xFails) throw new Error("X said no"); calls.push("post " + o.text + " | " + o.mediaIds); return "p1"; } };
+  const run = (o = {}) => runDraft({ name: "demo", root: dir, stateDir: path.join(dir, "state"), mode: "live", makeClient: () => x, log: e => logs.push(e), now: new Date(Date.UTC(2026, 11, 2, 15)), ...o });
+  return { dir, calls, logs, run, said: dec => logs.filter(e => e.decision === dec).length, saved: () => fs.existsSync(path.join(dir, "state", "drafts.json")) ? JSON.parse(fs.readFileSync(path.join(dir, "state", "drafts.json"), "utf8")) : null };
+};
+await ta("draft: posts text, image and alt once, records it, and never posts it twice", async () => {
+  const r = draftRig(); assert.equal(await r.run(), 0);
+  assert.deepEqual(r.calls, ["upload 108", "alt m1 Card. Independent tool, not financial advice.", "post TXFLOW EPOCH 7 POINTS ARE IN.\n\nRule of the week.\n\nNot financial advice. | m1"]);
+  assert.equal(r.saved().demo.postId, "p1"); assert.equal(r.said("posted"), 1);
+  assert.equal(await r.run(), 0); assert.equal(r.calls.length, 3); assert.equal(r.said("skip"), 1); assert.match(r.logs.at(-1).reason, /already posted as p1/);
+});
+await ta("draft: dry run (either way) checks only: no X call, nothing recorded", async () => {
+  for (const o of [{ dry: true }, { mode: "dry" }]) { const r = draftRig(); assert.equal(await r.run(o), 0); assert.equal(r.calls.length, 0); assert.equal(r.saved(), null); assert.equal(r.said("dry-run"), 1); }
+});
+await ta("draft: refused without any X call (two cashtags, a link, no alt text, bad name, missing folder)", async () => {
+  for (const [over, o, re] of [[{ text: "TXFLOW $XMR and $WLFI move. Not financial advice." }, {}, /2 cashtags/], [{ text: "TXFLOW news at txfolio.xyz. Not financial advice." }, {}, /link or domain/], [{ noAlt: true }, {}, /missing drafts\/demo\/alt\.txt/], [{}, { name: "../demo" }, /draft name/], [{}, { name: "other" }, /missing drafts\/other\/post\.txt/]]) {
+    const r = draftRig(over); assert.equal(await r.run(o), 1); assert.equal(r.calls.length, 0); assert.equal(r.saved(), null); assert.match(r.logs.at(-1).reason, re);
+  }
+});
+await ta("draft: one cashtag is fine; a kill file or mode off posts nothing", async () => {
+  const r = draftRig({ text: "TXFLOW: $XMR funding. Not financial advice." }); assert.equal(await r.run(), 0); assert.equal(r.said("posted"), 1);
+  for (const o of [{ killPaths: ["/etc/hosts"] }, { mode: "off" }]) { const k = draftRig(); assert.equal(await k.run(o), 0); assert.equal(k.calls.length, 0); assert.equal(k.saved(), null); }
+});
+await ta("draft: a failed post records nothing (so it can be retried), a damaged state file stops the run", async () => {
+  const r = draftRig({ xFails: true }); await assert.rejects(r.run(), /X said no/); assert.equal(r.saved(), null);
+  const d = draftRig(); fs.mkdirSync(path.join(d.dir, "state")); fs.writeFileSync(path.join(d.dir, "state", "drafts.json"), "{broken"); await assert.rejects(d.run(), /damaged/); assert.equal(d.calls.length, 0);
+});
+for (const dir of drigs) fs.rmSync(dir, { recursive: true, force: true });
 for (const w of rigs) fs.rmSync(w.dir, { recursive: true, force: true });
 console.log(n + " checks passed");

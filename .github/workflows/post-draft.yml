@@ -1,0 +1,55 @@
+name: post-draft
+
+# Posts ONE hand-made draft (folder drafts/<name>/ with post.txt, card.png, alt.txt), only when started by hand, and only once per draft.
+# It posts only when the repository variable SOCIAL_MODE is "live" AND "dry" below is switched off. By default it only checks the draft.
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: "Folder name under drafts/"
+        required: true
+        type: string
+      dry:
+        description: "Only check the draft, never post"
+        type: boolean
+        default: true
+
+# the same group as the automatic lines: never two runs at once, so the saved state is always the newest
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    if: ${{ vars.SOCIAL_MODE == 'dry' || vars.SOCIAL_MODE == 'live' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Self-tests
+        run: node test.mjs
+      - name: Post the draft
+        env:
+          SOCIAL_MODE: ${{ vars.SOCIAL_MODE }}
+          DRY: ${{ inputs.dry && '1' || '0' }}
+          DRAFT: ${{ inputs.draft }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node post_draft.mjs "$DRAFT"
+      - name: Save the state
+        if: always()
+        run: |
+          git config user.name "folio-lab-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          if ! git diff --cached --quiet; then git commit -m "state: draft $(date -u +%F)"; git pull --rebase; git push; fi
