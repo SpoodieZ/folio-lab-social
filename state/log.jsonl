@@ -55,3 +55,4 @@
 {"at":"2026-12-03T10:11:06.722Z","line":"up","decision":"skip","reason":"last post was 1.2 h ago (minimum 20 h)"}
 {"at":"2026-12-03T11:00:33.638Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-03T12:00:31.548Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
+{"at":"2026-12-03T12:30:27.145Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
