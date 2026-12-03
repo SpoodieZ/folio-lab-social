@@ -64,3 +64,4 @@
 {"at":"2026-12-03T17:00:51.710Z","line":"down","decision":"error","reason":"Chrome did not start"}
 {"at":"2026-12-03T17:30:52.945Z","line":"down","decision":"posted","reason":"post 2128542498272538802","numbers":{"listed":5,"top":-27.68}}
 {"at":"2026-12-03T17:30:52.945Z","line":"down","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-03T18:08:46.647Z","line":"down","decision":"skip","reason":"last post was 0.6 h ago (minimum 20 h)"}
