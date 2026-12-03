@@ -52,3 +52,4 @@
 {"at":"2026-12-03T04:00:34.357Z","line":"new","decision":"posted","reason":"new: post 2128338577008337082","numbers":{"listed":["FOXCONN"]}}
 {"at":"2026-12-03T09:00:53.691Z","line":"up","decision":"posted","reason":"post 2128414155409383828","numbers":{"listed":5,"top":25.64}}
 {"at":"2026-12-03T09:00:53.692Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-03T10:11:06.722Z","line":"up","decision":"skip","reason":"last post was 1.2 h ago (minimum 20 h)"}
