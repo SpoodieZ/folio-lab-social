@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-03T01:00:31.290Z",
+ "savedAt": "2026-12-03T04:00:30.154Z",
  "markets": [
   {
    "index": 1,
@@ -1524,6 +1524,12 @@
    "name": "DELL",
    "delisted": false,
    "everLive": true
+  },
+  {
+   "index": 255,
+   "name": "FOXCONN",
+   "delisted": false,
+   "everLive": true
   }
  ],
  "pending": [],
@@ -1535,6 +1541,14 @@
    ],
    "at": "2026-11-30T14:38:29.913Z",
    "postId": "2127412001991475428"
+  },
+  {
+   "kind": "new",
+   "names": [
+    "FOXCONN"
+   ],
+   "at": "2026-12-03T04:00:30.154Z",
+   "postId": "2128338577008337082"
   }
  ]
 }
