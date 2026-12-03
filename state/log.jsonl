@@ -61,3 +61,4 @@
 {"at":"2026-12-03T14:30:53.234Z","line":"funding","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
 {"at":"2026-12-03T15:01:24.449Z","line":"funding","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
 {"at":"2026-12-03T15:53:49.199Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
+{"at":"2026-12-03T17:00:51.710Z","line":"down","decision":"error","reason":"Chrome did not start"}
