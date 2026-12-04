@@ -82,3 +82,5 @@
 {"at":"2026-12-04T14:30:49.227Z","line":"funding","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
 {"at":"2026-12-04T15:01:11.138Z","line":"funding","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
 {"at":"2026-12-04T16:56:47.921Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
+{"at":"2026-12-04T17:01:25.268Z","line":"down","decision":"posted","reason":"post 2128897471514357840","numbers":{"listed":5,"top":-19.57}}
+{"at":"2026-12-04T17:01:25.269Z","line":"down","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
