@@ -71,3 +71,4 @@
 {"at":"2026-12-04T07:10:09.912Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2026-12-04T07:30:26.490Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-04T08:00:36.524Z","line":"new","decision":"posted","reason":"delisted: post 2128761371974136311","numbers":{"listed":["TWLO","KIOXIA"]}}
+{"at":"2026-12-04T08:56:34.801Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
