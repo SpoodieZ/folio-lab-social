@@ -76,3 +76,4 @@
 {"at":"2026-12-04T09:30:52.486Z","line":"up","decision":"posted","reason":"post 2128784088093900933","numbers":{"listed":5,"top":27.87}}
 {"at":"2026-12-04T09:30:52.486Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-04T09:39:45.627Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
+{"at":"2026-12-04T11:00:33.503Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
