@@ -73,3 +73,5 @@
 {"at":"2026-12-04T08:00:36.524Z","line":"new","decision":"posted","reason":"delisted: post 2128761371974136311","numbers":{"listed":["TWLO","KIOXIA"]}}
 {"at":"2026-12-04T08:56:34.801Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
 {"at":"2026-12-04T09:00:50.878Z","line":"up","decision":"error","reason":"Chrome did not start"}
+{"at":"2026-12-04T09:30:52.486Z","line":"up","decision":"posted","reason":"post 2128784088093900933","numbers":{"listed":5,"top":27.87}}
+{"at":"2026-12-04T09:30:52.486Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
