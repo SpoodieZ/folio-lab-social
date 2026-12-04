@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-04T05:30:23.596Z",
+ "savedAt": "2026-12-04T08:00:32.447Z",
  "markets": [
   {
    "index": 1,
@@ -1048,7 +1048,7 @@
   {
    "index": 175,
    "name": "TWLO",
-   "delisted": false,
+   "delisted": true,
    "everLive": true
   },
   {
@@ -1384,7 +1384,7 @@
   {
    "index": 231,
    "name": "KIOXIA",
-   "delisted": false,
+   "delisted": true,
    "everLive": true
   },
   {
@@ -1549,6 +1549,15 @@
    ],
    "at": "2026-12-03T04:00:30.154Z",
    "postId": "2128338577008337082"
+  },
+  {
+   "kind": "delisted",
+   "names": [
+    "TWLO",
+    "KIOXIA"
+   ],
+   "at": "2026-12-04T08:00:32.447Z",
+   "postId": "2128761371974136311"
   }
  ]
 }
