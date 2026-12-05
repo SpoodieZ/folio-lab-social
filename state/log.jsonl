@@ -96,3 +96,4 @@
 {"at":"2026-12-05T09:30:58.630Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-05T10:30:24.484Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-05T13:30:50.393Z","line":"funding","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
+{"at":"2026-12-05T14:00:48.738Z","line":"funding","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
