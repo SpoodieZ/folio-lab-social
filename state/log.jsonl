@@ -126,3 +126,4 @@
 {"at":"2026-12-06T15:00:30.481Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-06T17:03:20.105Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2026-12-06T18:00:28.707Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
+{"at":"2026-12-06T21:18:03.875Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
