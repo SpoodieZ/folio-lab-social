@@ -140,3 +140,4 @@
 {"at":"2026-12-07T13:30:48.363Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-07T14:30:28.662Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-07T21:48:42.885Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
+{"at":"2026-12-07T23:24:26.113Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
