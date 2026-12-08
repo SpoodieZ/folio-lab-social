@@ -156,3 +156,4 @@
 {"at":"2026-12-08T13:30:44.324Z","line":"funding","decision":"posted","reason":"post 2130294003354812674","numbers":{"hi":15.6027864,"lo":-215.945388,"listed":3}}
 {"at":"2026-12-08T13:30:44.324Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-08T14:43:50.729Z","line":"draft:epoch-08","decision":"posted","reason":"post 2130312401522221471"}
+{"at":"2026-12-08T16:30:29.938Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
