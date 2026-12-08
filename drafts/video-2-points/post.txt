@@ -1,0 +1,7 @@
+WHAT DID EACH TXFLOW POINT COST YOU?
+
+Hypothetical example: $20 in perp fees for 140 points is $142.86 per 1,000 points.
+Only perps earn Season 1 points.
+
+Not financial advice.
+Independent tool, not affiliated with TxFlow.

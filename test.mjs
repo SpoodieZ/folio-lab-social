@@ -8,7 +8,7 @@ import { runNewLine } from "./lib/line_new.mjs";
 import { buildFunding, buildMovers } from "./lib/lines.mjs";
 import { checkKeys } from "./check_keys.mjs";
 import { tick } from "./tick.mjs";
-import { oauth1Header } from "./lib/x.mjs";
+import { oauth1Header, makeX } from "./lib/x.mjs";
 import { decide, recordPost, plannedOffset } from "./lib/guard.mjs";
 import { lint, xLen } from "./lib/check.mjs";
 import { buildPost } from "./lib/newmarkets.mjs";
@@ -266,7 +266,8 @@ const draftRig = (over = {}) => {
   fs.writeFileSync(path.join(d, "post.txt"), over.text ?? "TXFLOW EPOCH 7 POINTS ARE IN.\n\nRule of the week.\n\nNot financial advice.\n");
   if (!over.noAlt) fs.writeFileSync(path.join(d, "alt.txt"), "Card. Independent tool, not financial advice.\n");
   fs.writeFileSync(path.join(d, "card.png"), Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(100)]));
-  const calls = [], logs = [], x = { uploadImage: async png => { calls.push("upload " + png.length); return "m1"; }, setAlt: async (id, a) => { calls.push("alt " + id + " " + a); }, post: async o => { if (over.xFails) throw new Error("X said no"); calls.push("post " + o.text + " | " + o.mediaIds); return "p1"; } };
+  if (over.video) { fs.rmSync(path.join(d, "card.png")); fs.writeFileSync(path.join(d, "video.mp4"), over.video); }
+  const calls = [], logs = [], x = { uploadVideo: async v => { calls.push("video " + v.length); return "v1"; }, uploadImage: async png => { calls.push("upload " + png.length); return "m1"; }, setAlt: async (id, a) => { calls.push("alt " + id + " " + a); }, post: async o => { if (over.xFails) throw new Error("X said no"); calls.push("post " + o.text + " | " + o.mediaIds); return "p1"; } };
   const run = (o = {}) => runDraft({ name: "demo", root: dir, stateDir: path.join(dir, "state"), mode: "live", makeClient: () => x, log: e => logs.push(e), now: new Date(Date.UTC(2026, 11, 2, 15)), ...o });
   return { dir, calls, logs, run, said: dec => logs.filter(e => e.decision === dec).length, saved: () => fs.existsSync(path.join(dir, "state", "drafts.json")) ? JSON.parse(fs.readFileSync(path.join(dir, "state", "drafts.json"), "utf8")) : null };
 };
@@ -275,6 +276,29 @@ await ta("draft: posts text, image and alt once, records it, and never posts it 
   assert.deepEqual(r.calls, ["upload 108", "alt m1 Card. Independent tool, not financial advice.", "post TXFLOW EPOCH 7 POINTS ARE IN.\n\nRule of the week.\n\nNot financial advice. | m1"]);
   assert.equal(r.saved().demo.postId, "p1"); assert.equal(r.said("posted"), 1);
   assert.equal(await r.run(), 0); assert.equal(r.calls.length, 3); assert.equal(r.said("skip"), 1); assert.match(r.logs.at(-1).reason, /already posted as p1/);
+});
+const MP4 = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from("ftypisom"), Buffer.alloc(100)]);
+await ta("video draft: uploads the video and posts once, no alt call; the upload test posts and records nothing", async () => {
+  const r = draftRig({ video: MP4 }); assert.equal(await r.run(), 0);
+  assert.deepEqual(r.calls.map(c => c.split("\n")[0]), ["video 112", "post TXFLOW EPOCH 7 POINTS ARE IN."]); assert.match(r.calls[1], /\| v1$/); assert.equal(r.saved().demo.postId, "p1");
+  const test = draftRig({ video: MP4 }); assert.equal(await test.run({ uploadOnly: true, dry: true }), 0); assert.deepEqual(test.calls, ["video 112"]); assert.equal(test.saved(), null); assert.equal(test.said("upload-test"), 1);
+  const dry = draftRig({ video: MP4 }); assert.equal(await dry.run({ uploadOnly: true, mode: "dry" }), 0); assert.equal(dry.calls.length, 0);
+  const bad = draftRig({ video: Buffer.alloc(100) }); assert.equal(await bad.run(), 1); assert.equal(bad.calls.length, 0); assert.match(bad.logs.at(-1).reason, /not an MP4/);
+});
+await ta("video upload: initialize, 4 MB pieces in order, finalize, then wait for processing", async () => {
+  const real = globalThis.fetch, seen = [], waits = [], answers = { status: ["in_progress", "succeeded"], fail: false };
+  globalThis.fetch = async (url, o) => {
+    const u = new URL(url), p = u.pathname + u.search; seen.push(o.method + " " + p + (o.body?.get?.("segment_index") ? " #" + o.body.get("segment_index") + " " + o.body.get("media").size : o.body && typeof o.body === "string" ? " " + o.body : ""));
+    const data = p.endsWith("initialize") ? { id: "77" } : p.endsWith("finalize") ? { processing_info: { state: "pending", check_after_secs: 2 } } : p.includes("STATUS") ? { processing_info: { state: answers.fail ? "failed" : answers.status.shift(), check_after_secs: 3 } } : {};
+    return { ok: true, status: 200, text: async () => JSON.stringify({ data }) };
+  };
+  try {
+    const x = makeX({ kind: "oauth2", token: "t" }, { sleep: async ms => { waits.push(ms); } });
+    assert.equal(await x.uploadVideo(Buffer.alloc(9 * 1024 * 1024)), "77");
+    assert.deepEqual(seen, ['POST /2/media/upload/initialize {"media_type":"video/mp4","total_bytes":9437184,"media_category":"tweet_video"}', "POST /2/media/upload/77/append #0 4194304", "POST /2/media/upload/77/append #1 4194304", "POST /2/media/upload/77/append #2 1048576", "POST /2/media/upload/77/finalize", "GET /2/media/upload?command=STATUS&media_id=77", "GET /2/media/upload?command=STATUS&media_id=77"]);
+    assert.deepEqual(waits, [2000, 3000]);
+    answers.fail = true; await assert.rejects(x.uploadVideo(Buffer.alloc(10)), /could not process/);
+  } finally { globalThis.fetch = real; }
 });
 await ta("draft: dry run (either way) checks only: no X call, nothing recorded", async () => {
   for (const o of [{ dry: true }, { mode: "dry" }]) { const r = draftRig(); assert.equal(await r.run(o), 0); assert.equal(r.calls.length, 0); assert.equal(r.saved(), null); assert.equal(r.said("dry-run"), 1); }

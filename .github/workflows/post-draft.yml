@@ -1,6 +1,6 @@
 name: post-draft
 
-# Posts ONE hand-made draft (folder drafts/<name>/ with post.txt, card.png, alt.txt), only when started by hand, and only once per draft.
+# Posts ONE hand-made draft (folder drafts/<name>/ with post.txt, alt.txt and card.png or video.mp4), only when started by hand, and only once per draft.
 # It posts only when the repository variable SOCIAL_MODE is "live" AND "dry" below is switched off. By default it only checks the draft.
 on:
   workflow_dispatch:
@@ -13,6 +13,10 @@ on:
         description: "Only check the draft, never post"
         type: boolean
         default: true
+      upload_only:
+        description: "Test that X accepts the picture or video, never post"
+        type: boolean
+        default: false
 
 # the same group as the automatic lines: never two runs at once, so the saved state is always the newest
 concurrency:
@@ -41,6 +45,7 @@ jobs:
           SOCIAL_MODE: ${{ vars.SOCIAL_MODE }}
           DRY: ${{ inputs.dry && '1' || '0' }}
           DRAFT: ${{ inputs.draft }}
+          UPLOAD_ONLY: ${{ inputs.upload_only && '1' || '0' }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}

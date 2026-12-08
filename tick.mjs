@@ -28,6 +28,6 @@ if (import.meta.url === "file://" + process.argv[1]) {
   const config = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
   const run = line => spawnSync(process.execPath, [path.join(ROOT, "run.mjs"), line], { stdio: "inherit", env: { ...process.env, FORCE: "0" }, timeout: 6 * 60e3 }).status ?? 1;
   const due = now => dueDrafts(loadSchedule(ROOT), loadPostedDrafts(STATE_DIR), now);
-  const draft = name => spawnSync(process.execPath, [path.join(ROOT, "post_draft.mjs"), name], { stdio: "inherit", env: { ...process.env, DRY: "0" }, timeout: 3 * 60e3 }).status ?? 1;
+  const draft = name => spawnSync(process.execPath, [path.join(ROOT, "post_draft.mjs"), name], { stdio: "inherit", env: { ...process.env, DRY: "0", UPLOAD_ONLY: "0" }, timeout: 6 * 60e3 }).status ?? 1;
   process.exit(tick({ config, load: loadState, run, due, draft }));
 }

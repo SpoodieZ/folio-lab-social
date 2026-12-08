@@ -5,14 +5,44 @@
   "hours": 12
  },
  {
+  "name": "video-1-tour",
+  "at": "2026-12-10T15:00:00Z",
+  "hours": 9
+ },
+ {
+  "name": "video-2-points",
+  "at": "2026-12-14T15:00:00Z",
+  "hours": 9
+ },
+ {
   "name": "epoch-09",
   "at": "2026-12-15T18:00:00Z",
   "hours": 12
  },
  {
+  "name": "video-3-funding",
+  "at": "2026-12-17T15:00:00Z",
+  "hours": 9
+ },
+ {
+  "name": "video-4-fees",
+  "at": "2026-12-21T15:00:00Z",
+  "hours": 9
+ },
+ {
   "name": "epoch-10",
   "at": "2026-12-22T18:00:00Z",
   "hours": 12
+ },
+ {
+  "name": "video-5-risk",
+  "at": "2026-12-24T15:00:00Z",
+  "hours": 9
+ },
+ {
+  "name": "video-6-full",
+  "at": "2026-12-28T15:00:00Z",
+  "hours": 9
  },
  {
   "name": "epoch-11",
