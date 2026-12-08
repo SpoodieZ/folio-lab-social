@@ -8,6 +8,7 @@ on:
     - cron: "11,41 8-11 * * *"     # TOP GAINERS   (from 08:00 UTC, 15:00 Vietnam)
     - cron: "13,43 13-16 * * *"    # FUNDING RADAR (from 13:00 UTC, 20:00 Vietnam)
     - cron: "17,47 16-19 * * *"    # TOP LOSERS    (from 16:00 UTC, 23:00 Vietnam)
+    - cron: "19,49 11-16 * * 2"    # BY THE NUMBERS (Tuesdays from 11:00 UTC, 18:00 Vietnam)
     - cron: "53 * * * *"          # NEW ON TXFLOW (every hour; posts only when the market list changed)
   workflow_dispatch:
     inputs:
@@ -15,7 +16,7 @@ on:
         description: "Which line to run"
         required: true
         type: choice
-        options: [all, funding, up, down, new]
+        options: [all, funding, up, down, new, week]
       force:
         description: "Ignore the posting window and the minimum gap (the kill file, the pause and the daily cap still apply)"
         type: boolean
@@ -56,6 +57,7 @@ jobs:
               "11,41 8-11 * * *") LINE=up ;;
               "13,43 13-16 * * *") LINE=funding ;;
               "17,47 16-19 * * *") LINE=down ;;
+              "19,49 11-16 * * 2") LINE=week ;;
               "53 * * * *") LINE=new ;;
               *) echo "unknown schedule $SCHEDULE"; exit 1 ;;
             esac
