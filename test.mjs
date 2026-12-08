@@ -11,7 +11,8 @@ import { tick } from "./tick.mjs";
 import { oauth1Header } from "./lib/x.mjs";
 import { decide, recordPost, plannedOffset } from "./lib/guard.mjs";
 import { lint, xLen } from "./lib/check.mjs";
-import { runDraft } from "./lib/draft.mjs";
+import { runDraft, htmlText } from "./lib/draft.mjs";
+import { dueDrafts } from "./lib/schedule.mjs";
 let n = 0; const t = (name, fn) => { try { fn(); n++; console.log("ok  ", name); } catch (e) { console.log("FAIL", name, "\n    ", e.message); process.exitCode = 1; } };
 
 t("OAuth 1.0a signature matches X's documented example", () => {
@@ -280,6 +281,27 @@ await ta("draft: one cashtag is fine; a kill file or mode off posts nothing", as
 await ta("draft: a failed post records nothing (so it can be retried), a damaged state file stops the run", async () => {
   const r = draftRig({ xFails: true }); await assert.rejects(r.run(), /X said no/); assert.equal(r.saved(), null);
   const d = draftRig(); fs.mkdirSync(path.join(d.dir, "state")); fs.writeFileSync(path.join(d.dir, "state", "drafts.json"), "{broken"); await assert.rejects(d.run(), /damaged/); assert.equal(d.calls.length, 0);
+});
+await ta("draft: facts are checked against the source first (still true: posted; changed: refused; source down: retried later)", async () => {
+  const url = "https://docs.txflow.com/points/how-points-work", verify = (r, v) => fs.writeFileSync(path.join(r.dir, "drafts", "demo", "verify.json"), JSON.stringify(v));
+  const ok = draftRig(); verify(ok, [{ url, has: ["credited on Tuesday"] }]); assert.equal(await ok.run({ fetchText: async () => "Points are credited on Tuesday after each epoch" }), 0); assert.equal(ok.said("posted"), 1);
+  const changed = draftRig(); verify(changed, [{ url, has: ["credited on Tuesday"] }]); assert.equal(await changed.run({ fetchText: async () => "Points are credited on Friday" }), 1); assert.equal(changed.calls.length, 0); assert.match(changed.logs.at(-1).reason, /no longer says/);
+  const down = draftRig(); verify(down, [{ url, has: ["x"] }]); await assert.rejects(down.run({ fetchText: async () => { throw new Error("source page answered 503"); } }), /503/); assert.equal(down.calls.length, 0); assert.equal(down.saved(), null);
+  const odd = draftRig(); verify(odd, [{ url: "https://example.com/", has: ["x"] }]); assert.equal(await odd.run({ fetchText: async () => "x" }), 1); assert.equal(odd.calls.length, 0);
+});
+t("the text of a docs page is read the way a reader sees it", () => {
+  assert.equal(htmlText("<script>var a='<b>'</script><table><tr><td>VIP 0</td><td>&#x3C; $5M</td><td>0.0150%</td></tr></table><p>can&#x27;t &amp; won&#39;t</p>").trim(), "VIP 0 < $5M 0.0150% can't & won't");
+});
+t("schedule: a draft is due from its time for its window, once; a missed one is never posted late", () => {
+  const s = [{ name: "epoch-08", at: "2026-12-08T18:00:00Z", hours: 12 }, { name: "epoch-09", at: "2026-12-15T18:00:00Z", hours: 12 }], on = (iso, posted = {}) => dueDrafts(s, posted, new Date(iso));
+  assert.deepEqual(on("2026-12-08T17:59:59Z"), []); assert.deepEqual(on("2026-12-08T18:00:00Z"), ["epoch-08"]); assert.deepEqual(on("2026-12-09T05:59:00Z"), ["epoch-08"]);
+  assert.deepEqual(on("2026-12-09T06:00:00Z"), []); assert.deepEqual(on("2026-12-08T19:00:00Z", { "epoch-08": { postId: "p" } }), []); assert.deepEqual(on("2026-12-15T18:30:00Z"), ["epoch-09"]);
+});
+t("one timer: due drafts run after the lines; a failure is reported and an unreadable schedule does not stop the lines", () => {
+  const seen = [], base = { config: real, load: empty, now: () => at(9, 30), say: () => {}, killPaths: [], run: l => (seen.push(l), 0) };
+  assert.equal(tick({ ...base, due: () => ["epoch-08"], draft: n => (seen.push(n), 0) }), 0); assert.deepEqual(seen, ["up", "new", "epoch-08"]);
+  assert.equal(tick({ ...base, due: () => ["epoch-08"], draft: () => 1 }), 1);
+  seen.length = 0; assert.equal(tick({ ...base, due: () => { throw new Error("bad json"); } }), 1); assert.deepEqual(seen, ["up", "new"]);
 });
 for (const dir of drigs) fs.rmSync(dir, { recursive: true, force: true });
 for (const w of rigs) fs.rmSync(w.dir, { recursive: true, force: true });

@@ -1,0 +1,1 @@
+Card: TxFlow Epoch 10 points are in. Hypothetical example with 150 points. Fees only: $36 divided by 150 points is $0.24 per point. With PnL and funding: $36 fees minus $12 trading profit plus $3 funding paid is $27, divided by 150 points is $0.18 per point. Independent tool, not financial advice.

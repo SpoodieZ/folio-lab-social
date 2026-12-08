@@ -1,0 +1,10 @@
+TXFLOW EPOCH 10 POINTS ARE IN. What did they cost you?
+
+PnL and funding change the answer:
+
+Perp fees only: $36 ÷ 150 pts = $0.24
+With PnL + funding: $27 ÷ 150 pts = $0.18
+
+(hypothetical example)
+
+Reply with yours. Not financial advice.

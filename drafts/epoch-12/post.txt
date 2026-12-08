@@ -1,0 +1,7 @@
+TXFLOW EPOCH 12 POINTS ARE IN. How big is the pool?
+
+1,250,000 trader points are shared every week.
+
+Points are a share of that pool, not a fixed reward per trade. Your share depends on how you compare with others that week.
+
+Not financial advice.

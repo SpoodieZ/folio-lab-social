@@ -1,0 +1,9 @@
+TXFLOW EPOCH 13 POINTS ARE IN. Offered points for sale?
+
+Points can't be transferred, bought or sold.
+
+TxFlow's docs say anyone offering to sell points is running a scam.
+
+Points stay with the wallet that earned them. Keep it safe.
+
+Not financial advice.

@@ -1,0 +1,11 @@
+TXFLOW EPOCH 9 POINTS ARE IN. Hedging adds fees.
+
+Count both sides in your cost per point.
+
+TxFlow fees: $20
+Other exchange fees: +$10
+$30 ÷ 140 pts = $0.21 per point
+
+(hypothetical example)
+
+Save this for next epoch. Not financial advice.

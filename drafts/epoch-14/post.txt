@@ -1,0 +1,10 @@
+TXFLOW EPOCH 14 POINTS ARE IN. Pricier than last week?
+
+Last epoch: $20 fees ÷ 140 pts = $0.14
+This epoch: $30 fees ÷ 150 pts = $0.20
+
+More points, but each one cost more.
+
+(hypothetical example)
+
+Compare yours. Not financial advice.

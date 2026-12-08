@@ -1,0 +1,1 @@
+Card: TxFlow Epoch 8 points are in. In Season 1 only perpetual trading earns points; spot and prediction markets earn 0 points. Perp fees per $1M of volume at base fees (VIP 0): maker $150, taker $450. Independent tool, not financial advice.

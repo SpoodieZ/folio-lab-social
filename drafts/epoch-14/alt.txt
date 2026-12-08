@@ -1,0 +1,1 @@
+Card: TxFlow Epoch 14 points are in. Hypothetical example. Last epoch: $20 of perp fees for 140 points, $0.14 per point. This epoch: $30 for 150 points, $0.20 per point. Independent tool, not financial advice.

@@ -1,0 +1,1 @@
+Card: TxFlow Epoch 12 points are in. 1,250,000 trader points are distributed in each weekly epoch. Points are a share of that pool, not a fixed reward per trade. Independent tool, not financial advice.

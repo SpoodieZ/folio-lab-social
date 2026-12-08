@@ -1,0 +1,9 @@
+TXFLOW EPOCH 8 POINTS ARE IN. Spot earns 0 points.
+
+In Season 1, only perps earn points. Spot and prediction markets don't.
+
+Perp fees per $1M (VIP 0):
+Maker: $150
+Taker: $450 (3x)
+
+Save this for next epoch. Not financial advice.
