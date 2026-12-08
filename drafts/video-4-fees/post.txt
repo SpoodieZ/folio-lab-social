@@ -1,6 +1,9 @@
-TXFLOW FEES: WHAT IF 20% OF YOUR TAKER VOLUME WERE MAKER?
+TXFLOW FEATURE: FEE OPTIMIZER
 
-Hypothetical example: on $42,000 of taker volume that saves $2.52 at VIP 0.
+- Your fee tier and what the next one needs
+- Move taker volume to maker with a slider
+- See the estimated saving
+
 Maker orders may not fill.
 
 Not financial advice.

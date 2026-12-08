@@ -1,7 +1,12 @@
-YOUR TXFLOW PORTFOLIO, IN ONE PLACE.
+A FULL TOUR OF FOLIO LAB FOR TXFLOW
 
-The full tour: PnL, positions, performance by day and hour, heatmap, cost per point.
-Free and read-only, no wallet connection.
+- Overview and open positions
+- Performance by day and hour
+- Market heatmap
+- Cost per point
 
-Example data. Not financial advice.
+Free, read-only, no wallet connection.
+Example data.
+
+Not financial advice.
 Independent tool, not affiliated with TxFlow.

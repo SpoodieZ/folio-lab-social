@@ -1,7 +1,11 @@
-WHAT DOES FUNDING COST YOU ON TXFLOW?
+TXFLOW FEATURE: LIVE PAIRS AND FUNDING
 
-Hypothetical example: a $5,000 BTC long held 1 day pays $1.16 at the rate in the video.
-Rates change every hour.
+- Funding per hour and APR
+- Spread and price impact
+- Star the pairs you watch
+- Funding cost for your size and holding time
+
+No wallet needed.
 
 Not financial advice.
 Independent tool, not affiliated with TxFlow.

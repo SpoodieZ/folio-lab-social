@@ -1,7 +1,10 @@
-HOW BIG SHOULD YOUR TXFLOW TRADE BE?
+TXFLOW FEATURE: RISK CALCULATOR
 
-Hypothetical example: $1,000 account, 1% risk, 3% stop is a $324 position.
-The liquidation price is an estimate: check it on TxFlow.
+- Position size from your account and risk %
+- Estimated liquidation price
+- Warning if liquidation comes before your stop
+
+Check the price on TxFlow.
 
 Not financial advice.
 Independent tool, not affiliated with TxFlow.

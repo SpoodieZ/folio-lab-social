@@ -1,7 +1,10 @@
-WHERE DID YOUR MONEY REALLY GO ON TXFLOW?
+MEET FOLIO LAB: A READ-ONLY DASHBOARD FOR TXFLOW
 
-Paste a wallet address: PnL after fees and funding, cost per point.
-Read-only. Nothing to connect, no signing.
+- PnL after fees and funding
+- Heatmap you can share as an image
+- Cost per point
 
-Example data. Not financial advice.
+Paste a wallet address. Nothing to connect.
+
+Not financial advice.
 Independent tool, not affiliated with TxFlow.
