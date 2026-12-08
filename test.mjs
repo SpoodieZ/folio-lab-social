@@ -11,6 +11,7 @@ import { tick } from "./tick.mjs";
 import { oauth1Header } from "./lib/x.mjs";
 import { decide, recordPost, plannedOffset } from "./lib/guard.mjs";
 import { lint, xLen } from "./lib/check.mjs";
+import { buildPost } from "./lib/newmarkets.mjs";
 import { runDraft, htmlText } from "./lib/draft.mjs";
 import { dueDrafts } from "./lib/schedule.mjs";
 let n = 0; const t = (name, fn) => { try { fn(); n++; console.log("ok  ", name); } catch (e) { console.log("FAIL", name, "\n    ", e.message); process.exitCode = 1; } };
@@ -113,6 +114,15 @@ await run1("gainers: $ only on crypto among the first three places", async () =>
   assert.deepEqual(p.text.match(/\$[A-Z]+/g), ["$SEI"]); assert.match(p.text, /MINIMAX \+5\.00% · \$SEI \+4\.00% · SOXL \+3\.00% · PONS/);
 });
 const fcfg = { notableApr: 100, minApr: 50, maxPerSide: 3 }, f = (name, apr, tf = false) => ({ name, apr, tf, fund: apr / 8760 });
+await run1("one cashtag per post: gainers, funding and new markets with several crypto names; two fail the lint", async () => {
+  const up = await buildMovers(fakePage({ list: [mover("SEI", 5, 1e3), mover("FET", 4, 1e3), mover("W", 3, 1e3)], tiles: 9 }), "up", when);
+  assert.deepEqual(up.text.match(/\$[A-Z]+/g), ["$SEI"]); assert.match(up.text, /\$SEI \+5\.00% · FET \+4\.00% · W \+3\.00%/);
+  const fund = await buildFunding(fakePage({ high: [f("XMR", 120), f("WLFI", 110)], low: [f("CYBER", -217)], n: 40 }), fcfg, when);
+  assert.deepEqual(fund.text.match(/\$[A-Z]+/g), ["$XMR"]); assert.match(fund.text, /WLFI \+110%/); assert.match(fund.text, /Shorts pay: CYBER −217% APR/);
+  const items = ["SEI", "FET", "PONS"].map((name, index) => ({ index, name, cat: "AI", lev: 5, halted: false }));
+  for (const kind of ["new", "relisted"]) assert.deepEqual(buildPost(kind, items, when).text.match(/\$[A-Z]+/g), ["$SEI"], kind);
+  assert.match(lint({ ...good, text: good.text + " $W" }).fails.join(), /2 cashtags/);
+});
 await run1("funding: no negative pair at all still builds, with no 'Shorts pay' line", async () => {
   const p = await buildFunding(fakePage({ high: [f("SKHYNIX", 123, true), f("XMR", 101)], low: [], n: 40 }), fcfg, when);
   assert.match(p.text, /Longs pay: SKHYNIX \+123% APR · \$XMR/); assert.doesNotMatch(p.text, /Shorts pay/); assert.match(p.alt, /Lowest, shorts pay: none right now\./); assert.deepEqual(p.numbersNotInData, []);
