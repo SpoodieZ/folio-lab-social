@@ -145,3 +145,4 @@
 {"at":"2026-12-08T04:59:54.055Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
 {"at":"2026-12-08T08:00:30.913Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-08T08:30:55.664Z","line":"up","decision":"error","reason":"X API POST /2/tweets -> 403 {\"detail\":\"Posts are limited to a maximum of one cashtag ($SYMBOL). Please remove additional cashtags and try again.\",\"status\":403,\"title\":\"Authorization Error\",\"type\":\"https://api.x.com/2/problems/not-authorized-for-resource\"}"}
+{"at":"2026-12-08T08:51:18.571Z","line":"draft:epoch-08","decision":"dry-run","reason":"checked, nothing posted (229 characters, image 144197 bytes)"}
