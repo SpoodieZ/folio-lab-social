@@ -267,7 +267,8 @@ const draftRig = (over = {}) => {
   if (!over.noAlt) fs.writeFileSync(path.join(d, "alt.txt"), "Card. Independent tool, not financial advice.\n");
   fs.writeFileSync(path.join(d, "card.png"), Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(100)]));
   if (over.video) { fs.rmSync(path.join(d, "card.png")); fs.writeFileSync(path.join(d, "video.mp4"), over.video); }
-  const calls = [], logs = [], x = { uploadVideo: async v => { calls.push("video " + v.length); return "v1"; }, uploadImage: async png => { calls.push("upload " + png.length); return "m1"; }, setAlt: async (id, a) => { calls.push("alt " + id + " " + a); }, post: async o => { if (over.xFails) throw new Error("X said no"); calls.push("post " + o.text + " | " + o.mediaIds); return "p1"; } };
+  if (over.reply) { fs.writeFileSync(path.join(d, "reply.txt"), over.reply); fs.writeFileSync(path.join(d, "reply-alt.txt"), "Folio Lab card."); fs.writeFileSync(path.join(d, "reply.png"), Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(20)])); }
+  const calls = [], logs = [], x = { uploadVideo: async v => { calls.push("video " + v.length); return "v1"; }, uploadImage: async png => { calls.push("upload " + png.length); return "m1"; }, setAlt: async (id, a) => { calls.push("alt " + id + " " + a); }, post: async o => { if (over.xFails || (o.replyTo && over.replyFails)) throw new Error("X said no"); if (o.replyTo) { calls.push("reply to " + o.replyTo + " " + o.mediaIds); return "r1"; } calls.push("post " + o.text + " | " + o.mediaIds); return "p1"; } };
   const run = (o = {}) => runDraft({ name: "demo", root: dir, stateDir: path.join(dir, "state"), mode: "live", makeClient: () => x, log: e => logs.push(e), now: new Date(Date.UTC(2026, 11, 2, 15)), ...o });
   return { dir, calls, logs, run, said: dec => logs.filter(e => e.decision === dec).length, saved: () => fs.existsSync(path.join(dir, "state", "drafts.json")) ? JSON.parse(fs.readFileSync(path.join(dir, "state", "drafts.json"), "utf8")) : null };
 };
@@ -299,6 +300,17 @@ await ta("video upload: initialize, 4 MB pieces in order, finalize, then wait fo
     assert.deepEqual(waits, [2000, 3000]);
     answers.fail = true; await assert.rejects(x.uploadVideo(Buffer.alloc(10)), /could not process/);
   } finally { globalThis.fetch = real; }
+});
+const REPLY = "Try it now: txfolio.xyz\n\nFolio Lab is an independent tool, not affiliated with TxFlow.";
+await ta("draft with a reply: posts, then replies under it with the picture; a failed reply is retried alone", async () => {
+  const r = draftRig({ video: MP4, reply: REPLY }); assert.equal(await r.run(), 0);
+  assert.deepEqual(r.calls.slice(2), ["upload 28", "alt m1 Folio Lab card.", "reply to p1 m1"]); assert.equal(r.saved().demo.replyId, "r1"); assert.equal(r.saved().demo.replyPending, undefined);
+  assert.equal(await r.run(), 0); assert.equal(r.calls.length, 5);
+  const over = { video: MP4, reply: REPLY, replyFails: true }, f = draftRig(over); await assert.rejects(f.run(), /X said no/);
+  assert.equal(f.saved().demo.postId, "p1"); assert.equal(f.saved().demo.replyPending, true);
+  assert.deepEqual(dueDrafts([{ name: "demo", at: "2026-12-10T15:00:00Z", hours: 9 }], f.saved(), new Date("2026-12-10T15:30:00Z")), ["demo"]);
+  over.replyFails = false; f.calls.length = 0; assert.equal(await f.run(), 0); assert.deepEqual(f.calls, ["upload 28", "alt m1 Folio Lab card.", "reply to p1 m1"]);
+  for (const [reply, re] of [["See txfolio.xyz", /independent/], ["Independent tool, not affiliated.", /no link/]]) { const bad = draftRig({ video: MP4, reply }); assert.equal(await bad.run(), 1); assert.equal(bad.calls.length, 0); assert.match(bad.logs.at(-1).reason, re); }
 });
 await ta("draft: dry run (either way) checks only: no X call, nothing recorded", async () => {
   for (const o of [{ dry: true }, { mode: "dry" }]) { const r = draftRig(); assert.equal(await r.run(o), 0); assert.equal(r.calls.length, 0); assert.equal(r.saved(), null); assert.equal(r.said("dry-run"), 1); }
