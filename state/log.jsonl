@@ -157,3 +157,4 @@
 {"at":"2026-12-08T13:30:44.324Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-08T14:43:50.729Z","line":"draft:epoch-08","decision":"posted","reason":"post 2130312401522221471"}
 {"at":"2026-12-08T16:30:29.938Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
+{"at":"2026-12-08T17:34:09.256Z","line":"draft:video-6-full","decision":"upload-test","reason":"X accepted the video 16521799 bytes; nothing posted"}
