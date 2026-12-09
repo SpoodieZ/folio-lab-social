@@ -160,3 +160,4 @@
 {"at":"2026-12-08T17:34:09.256Z","line":"draft:video-6-full","decision":"upload-test","reason":"X accepted the video 16521799 bytes; nothing posted"}
 {"at":"2026-12-08T20:00:31.327Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-08T20:21:10.814Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
+{"at":"2026-12-09T00:06:45.312Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
