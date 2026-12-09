@@ -164,3 +164,5 @@
 {"at":"2026-12-09T01:50:51.671Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
 {"at":"2026-12-09T04:00:31.985Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-09T06:00:32.322Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
+{"at":"2026-12-09T08:30:55.383Z","line":"up","decision":"posted","reason":"post 2130580939822846078","numbers":{"listed":5,"top":15.28}}
+{"at":"2026-12-09T08:30:55.383Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
