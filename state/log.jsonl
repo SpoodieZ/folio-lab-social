@@ -179,3 +179,5 @@
 {"at":"2026-12-10T09:01:12.213Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-10T14:00:58.945Z","line":"funding","decision":"posted","reason":"post 2131026389763535325","numbers":{"hi":14.385759600000002,"lo":-716.2500996000001,"listed":3}}
 {"at":"2026-12-10T14:00:58.946Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-10T15:00:38.449Z","line":"draft:video-1-tour","decision":"posted","reason":"post 2131041404218466545"}
+{"at":"2026-12-10T15:00:39.451Z","line":"draft:video-1-tour","decision":"reply-posted","reason":"reply 2131041408190423457"}
