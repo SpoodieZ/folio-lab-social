@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-11T07:00:32.161Z",
+ "savedAt": "2026-12-11T08:30:46.674Z",
  "markets": [
   {
    "index": 1,
@@ -1530,6 +1530,12 @@
    "name": "FOXCONN",
    "delisted": false,
    "everLive": true
+  },
+  {
+   "index": 256,
+   "name": "KORU",
+   "delisted": false,
+   "everLive": true
   }
  ],
  "pending": [],
@@ -1566,6 +1572,14 @@
    ],
    "at": "2026-12-11T00:30:25.076Z",
    "postId": "2131184855119524078"
+  },
+  {
+   "kind": "new",
+   "names": [
+    "KORU"
+   ],
+   "at": "2026-12-11T08:30:46.674Z",
+   "postId": "2131305691130245534"
   }
  ]
 }
