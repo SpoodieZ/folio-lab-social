@@ -193,3 +193,4 @@
 {"at":"2026-12-11T08:30:49.589Z","line":"new","decision":"posted","reason":"new: post 2131305691130245534","numbers":{"listed":["KORU"]}}
 {"at":"2026-12-11T14:00:50.857Z","line":"funding","decision":"posted","reason":"post 2131388743990788541","numbers":{"hi":13.429605599999999,"lo":-410.5126092,"listed":2}}
 {"at":"2026-12-11T14:00:50.857Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-11T19:00:30.333Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
