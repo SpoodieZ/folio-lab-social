@@ -182,3 +182,4 @@
 {"at":"2026-12-10T15:00:38.449Z","line":"draft:video-1-tour","decision":"posted","reason":"post 2131041404218466545"}
 {"at":"2026-12-10T15:00:39.451Z","line":"draft:video-1-tour","decision":"reply-posted","reason":"reply 2131041408190423457"}
 {"at":"2026-12-10T17:00:34.792Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
+{"at":"2026-12-11T00:30:39.939Z","line":"new","decision":"posted","reason":"delisted: post 2131184855119524078","numbers":{"listed":["CYPH"]}}
