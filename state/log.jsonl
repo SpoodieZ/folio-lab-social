@@ -206,3 +206,4 @@
 {"at":"2026-12-12T23:59:56.087Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2026-12-13T05:14:29.124Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
 {"at":"2026-12-13T06:25:16.936Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
+{"at":"2026-12-13T07:30:24.092Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
