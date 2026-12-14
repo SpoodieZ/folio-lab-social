@@ -223,3 +223,6 @@
 {"at":"2026-12-14T09:30:26.297Z","line":"new","decision":"posted","reason":"new: post 2132407856867471599","numbers":{"listed":["INIT"]}}
 {"at":"2026-12-14T14:00:59.922Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 20.1%, lowest negative -43.6% (needs 100% either way)","numbers":{"hi":20.102360400000002,"lo":-43.6178796}}
 {"at":"2026-12-14T14:30:58.442Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 10.9%, lowest negative -34.6% (needs 100% either way)","numbers":{"hi":10.95,"lo":-34.6482528}}
+{"at":"2026-12-14T15:00:51.269Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 10.9%, lowest negative -52.8% (needs 100% either way)","numbers":{"hi":10.95,"lo":-52.7907384}}
+{"at":"2026-12-14T15:00:57.745Z","line":"draft:video-2-points","decision":"posted","reason":"post 2132491036651856233"}
+{"at":"2026-12-14T15:00:58.895Z","line":"draft:video-2-points","decision":"reply-posted","reason":"reply 2132491040951095454"}
