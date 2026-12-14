@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-14T07:00:32.231Z",
+ "savedAt": "2026-12-14T09:30:22.887Z",
  "markets": [
   {
    "index": 1,
@@ -1536,6 +1536,12 @@
    "name": "KORU",
    "delisted": false,
    "everLive": true
+  },
+  {
+   "index": 257,
+   "name": "INIT",
+   "delisted": false,
+   "everLive": true
   }
  ],
  "pending": [],
@@ -1580,6 +1586,14 @@
    ],
    "at": "2026-12-11T08:30:46.674Z",
    "postId": "2131305691130245534"
+  },
+  {
+   "kind": "new",
+   "names": [
+    "INIT"
+   ],
+   "at": "2026-12-14T09:30:22.887Z",
+   "postId": "2132407856867471599"
   }
  ]
 }
