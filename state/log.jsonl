@@ -230,3 +230,4 @@
 {"at":"2026-12-14T16:30:51.654Z","line":"down","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-14T23:30:23.959Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-15T02:00:31.327Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
+{"at":"2026-12-15T04:59:27.121Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
