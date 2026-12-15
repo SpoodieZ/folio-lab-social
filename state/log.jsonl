@@ -237,3 +237,4 @@
 {"at":"2026-12-15T10:49:59.555Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
 {"at":"2026-12-15T12:40:00.063Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
 {"at":"2026-12-15T14:00:55.313Z","line":"funding","decision":"error","reason":"Chrome did not start"}
+{"at":"2026-12-15T14:30:55.116Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 10.9%, lowest negative -76.1% (needs 100% either way)","numbers":{"hi":10.95,"lo":-76.08498000000002}}
