@@ -248,3 +248,4 @@
 {"at":"2026-12-16T07:42:16.782Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
 {"at":"2026-12-16T08:30:48.763Z","line":"up","decision":"posted","reason":"post 2133117627065098712","numbers":{"listed":5,"top":19.02}}
 {"at":"2026-12-16T08:30:48.763Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-16T12:00:34.049Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
