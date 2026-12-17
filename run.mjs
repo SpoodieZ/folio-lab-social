@@ -1,4 +1,4 @@
-// Runs one line:   node run.mjs funding|up|down|new [--force]
+// Runs one line:   node run.mjs funding|up|down|new|week [--force]
 // Master switch: SOCIAL_MODE = off (default: do nothing) | dry (build the post, save it to out/, never post) | live (post to X).
 // Always exits 0 on a deliberate skip, 1 on an error (so GitHub shows a red run and emails the owner).
 import fs from "node:fs";
@@ -12,12 +12,13 @@ import { lint } from "./lib/check.mjs";
 import { claimEvent } from "./lib/hooks.mjs";
 import { serveDir, launchChrome, openApp } from "./lib/browser.mjs";
 import { buildFunding, buildMovers } from "./lib/lines.mjs";
+import { buildWeekLine } from "./lib/numbers.mjs";
 import { credsFromEnv, makeX } from "./lib/x.mjs";
 
 const line = process.argv[2], force = process.argv.includes("--force") || process.env.FORCE === "1";
 const mode = (process.env.SOCIAL_MODE || "off").toLowerCase();
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
-if (!["funding", "up", "down", "new"].includes(line)) { console.error("usage: node run.mjs funding|up|down|new [--force]"); process.exit(2); }
+if (!["funding", "up", "down", "new", "week"].includes(line)) { console.error("usage: node run.mjs funding|up|down|new|week [--force]"); process.exit(2); }
 if (!["off", "dry", "live"].includes(mode)) { console.error("SOCIAL_MODE must be off, dry or live (got " + mode + ")"); process.exit(2); }
 if (mode === "off") { log({ line, decision: "off", reason: "SOCIAL_MODE is off" }); process.exit(0); }
 
@@ -45,10 +46,15 @@ if (!g.ok) { log({ line, decision: "skip", reason: g.reason }); process.exit(0);
 if (mode === "live") { const c = credsFromEnv(); if (c.kind === "none") { log({ line, decision: "error", reason: "live mode but X credentials are missing: " + c.missing.join(", ") }); process.exit(1); } }
 let server, page;
 async function main() {
-  server = await serveDir(path.join(ROOT, "app"));
-  page = await launchChrome();
-  const markets = await openApp(page, server.url);
-  const fetchedAt = Date.now(), built = line === "funding" ? await buildFunding(page, cfg, now) : await buildMovers(page, line, now);
+  let markets, built, fetchedAt;
+  if (line === "week") {   // no market page needed: the numbers come from two APIs
+    fetchedAt = Date.now(); built = await buildWeekLine(now); markets = built.markets;
+  } else {
+    server = await serveDir(path.join(ROOT, "app"));
+    page = await launchChrome();
+    markets = await openApp(page, server.url);
+    fetchedAt = Date.now(); built = line === "funding" ? await buildFunding(page, cfg, now) : await buildMovers(page, line, now);
+  }
   if (built.skip) { log({ line, decision: "skip", reason: built.skip, numbers: built.numbers }); return 0; }
   if (built.numbersNotInData.length) { log({ line, decision: "refused", reason: "numbers not in the data: " + built.numbersNotInData.join(" ") }); return 1; }
   const replyMode = cfg.reply || "none", autoReply = replyMode === "link" ? built.reply : replyMode === "pointer" ? built.pointer : null;

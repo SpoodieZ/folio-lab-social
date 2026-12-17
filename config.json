@@ -1,5 +1,5 @@
 {
-  "_note": "The master switch is NOT in this file: it is the repository variable SOCIAL_MODE (off | dry | live). Unset or off means nothing runs. A line can also be paused here with enabled:false. reply: none (default, nothing is posted under the post; the owner may add the link by hand) | pointer (an automatic reply without any link) | link (an automatic reply with txfolio.xyz, costs $0.20 each). Line new (NEW ON TXFLOW) is event-driven: no posting hour, at most maxPerDay posts; it is enabled since 2026-11-27 at the owner's request. Plan: two scheduled posts a day (up, then funding; down only on a day funding did not post: onlyIfNoPost) plus line new whenever it has news; dailyCap 4 = 2 + 2. funding must close (utcHour + windowMinutes) before down opens.",
+  "_note": "The master switch is NOT in this file: it is the repository variable SOCIAL_MODE (off | dry | live). Unset or off means nothing runs. A line can also be paused here with enabled:false. reply: none (default, nothing is posted under the post; the owner may add the link by hand) | pointer (an automatic reply without any link) | link (an automatic reply with txfolio.xyz, costs $0.20 each). Line new (NEW ON TXFLOW) is event-driven: no posting hour, at most maxPerDay posts; it is enabled since 2026-11-27 at the owner's request. Plan: two scheduled posts a day (up, then funding; down only on a day funding did not post: onlyIfNoPost) plus line new whenever it has news; dailyCap 4 = 2 + 2. funding must close (utcHour + windowMinutes) before down opens. Line week (TXFLOW BY THE NUMBERS) is weekly: weekday 2 = Tuesday UTC, so that Sunday's figures are final; it is OFF until the owner approves a sample.",
   "dailyCap": 4,
   "lines": {
     "funding": {
@@ -18,6 +18,16 @@
       "enabled": true,
       "utcHour": 8,
       "windowMinutes": 240,
+      "minGapHours": 20,
+      "startAfter": null,
+      "jitterMinutes": 60,
+      "reply": "none"
+    },
+    "week": {
+      "enabled": true,
+      "weekday": 2,
+      "utcHour": 11,
+      "windowMinutes": 360,
       "minGapHours": 20,
       "startAfter": null,
       "jitterMinutes": 60,

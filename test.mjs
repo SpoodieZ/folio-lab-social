@@ -12,6 +12,7 @@ import { oauth1Header, makeX } from "./lib/x.mjs";
 import { decide, recordPost, plannedOffset } from "./lib/guard.mjs";
 import { lint, xLen } from "./lib/check.mjs";
 import { buildPost } from "./lib/newmarkets.mjs";
+import { lastSunday, fetchWeek, buildWeek, buildWeekLine } from "./lib/numbers.mjs";
 import { runDraft, htmlText } from "./lib/draft.mjs";
 import { dueDrafts } from "./lib/schedule.mjs";
 let n = 0; const t = (name, fn) => { try { fn(); n++; console.log("ok  ", name); } catch (e) { console.log("FAIL", name, "\n    ", e.message); process.exitCode = 1; } };
@@ -134,6 +135,37 @@ await run1("funding: only negative funding builds; quiet or empty data is skippe
   await assert.rejects(buildFunding(fakePage({ high: [], low: [], n: 0 }), fcfg, when), /no funding data/);
 });
 
+// ---- the weekly line (fake DefiLlama and TxFlow answers: 100 a day of fees before the last week, 150 in it)
+const SUN = Date.UTC(2026, 11, 6) / 1000, D = 86400, back = i => SUN - (29 - i) * D, thirty = Array.from({ length: 31 }, (_, i) => i);
+const llama = ({ drop } = {}) => async u => {
+  const rows = thirty.map(i => [back(i), i < 23 ? 100000 : 150000]).filter(([t]) => t !== drop);
+  if (u.includes("fees")) return { totalDataChart: rows };
+  if (u.includes("open-interest")) return { totalDataChart: rows.map(([t]) => [t, t === SUN ? 18e6 : 20e6]) };
+  return { tvl: rows.map(([t]) => ({ date: t, totalLiquidityUSD: 46.5e6 })) };
+};
+const txinfo = (silent = 0) => async body => body.type === "perpMeta" ? { universe: [{ index: 1 }, { index: 2 }, { index: 3, delisted: true }] }
+  : +body.req.coin <= silent ? null : thirty.slice(0, 30).map(i => ({ t: back(i) * 1000, v: i < 23 ? "10" : "20", h: "1000", l: "1000", c: "1000" }));
+const tue = new Date(Date.UTC(2026, 11, 8, 11, 30));
+t("weekly line: the week ends on the last Sunday that is over", () => { for (const d of [7, 8, 12, 13]) assert.equal(lastSunday(new Date(Date.UTC(2026, 11, d, 11))), SUN, "day " + d); assert.equal(lastSunday(new Date(Date.UTC(2026, 11, 14, 0))), SUN + 7 * D); });
+t("weekly line: runs on its weekday only", () => {
+  const wc = { enabled: true, weekday: 2, utcHour: 11, windowMinutes: 360, minGapHours: 20 };
+  assert.equal(decide({ line: "week", cfg: wc, config, state: empty(), now: tue, ...nokill }).ok, true);
+  assert.match(decide({ line: "week", cfg: wc, config, state: empty(), now: new Date(Date.UTC(2026, 11, 9, 11, 30)), ...nokill }).reason, /weekday/);
+});
+await run1("weekly line: sums the week, ignores delisted markets, passes the writing rules with every number from the data", async () => {
+  const p = buildWeek(await fetchWeek(tue, { llama: llama(), txinfo: txinfo(), pause: 0 }));
+  assert.match(p.text, /WEEK TO 6 DEC\n/); assert.match(p.text, /Perp volume \(est\.\): \$280K, \+100\.0% vs/); assert.match(p.text, /Fees \(trading \+ funding\): \$1\.1M, \+50\.0%/);
+  assert.match(p.text, /Open interest: \$18\.0M, −10\.0% vs/); assert.match(p.text, /Bridge TVL: \$46\.5M/);
+  assert.deepEqual(p.numbersNotInData, []); assert.deepEqual(lint(p, { replyMode: "none" }).fails, []); assert.match(p.html, /not affiliated with TxFlow/);
+});
+await run1("weekly line: waits while Sunday is missing, refuses when markets do not answer", async () => {
+  let drawn = 0;
+  const wait = await buildWeekLine(tue, { fetcher: now => fetchWeek(now, { llama: llama({ drop: SUN }), txinfo: txinfo(), pause: 0 }), render: () => (drawn++, Buffer.alloc(1)) });
+  assert.match(wait.skip, /Sunday 6 Dec/); assert.equal(drawn, 0);
+  await assert.rejects(fetchWeek(tue, { llama: llama(), txinfo: txinfo(1), pause: 0 }), /only 1 of 2 markets/);
+  await assert.rejects(fetchWeek(tue, { llama: llama({ drop: SUN - 3 * D }), txinfo: txinfo(), pause: 0 }), /missing a day of fees/);
+});
+
 // ---- the key check (a fake X answers)
 const KEYS = { X_API_KEY: "ck-AAAAAAAAAAAAAAAAAAAA", X_API_SECRET: "cs-BBBBBBBBBBBBBBBBBBBB", X_ACCESS_TOKEN: "12-CCCCCCCCCCCCCCCCCCCC", X_ACCESS_SECRET: "as-DDDDDDDDDDDDDDDDDDDD" };
 const ask = async (env, status, body, level) => { const lines = [], calls = []; const code = await checkKeys({ env, say: t => lines.push(t), fetcher: async (url, o) => { calls.push({ url, method: o.method || "GET", auth: o.headers.Authorization }); return { ok: status < 300, status, headers: { get: () => level || null }, text: async () => JSON.stringify(body) }; } }); return { code, text: lines.join("\n"), calls }; };
@@ -161,6 +193,7 @@ t("workflow timers match config.json: every timer picks a line, and each timed l
   for (const cron of crons) {
     const line = picks[cron], c = real.lines[line], [mins, hours] = cron.split(" ");
     if (c.anyTime) { assert.equal(hours, "*"); continue; }
+    assert.equal(cron.split(" ")[4], c.weekday === undefined ? "*" : String(c.weekday), line + ": timer day");
     const [a, b] = hours.split("-").map(Number), times = []; for (let h = a; h <= (b ?? a); h++) for (const m of mins.split(",").map(Number)) times.push(h * 60 + m);
     for (let off = 0; off <= c.jitterMinutes; off++) { const planned = c.utcHour * 60 + off; assert.ok(times.some(x => x >= planned && x - planned <= 30 && x <= c.utcHour * 60 + c.windowMinutes), `${line}: no run within 30 min after minute ${off}`); }
   }

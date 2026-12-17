@@ -8,7 +8,7 @@ import { loadState, decide } from "./lib/guard.mjs";
 import { loadSchedule, loadPostedDrafts, dueDrafts } from "./lib/schedule.mjs";
 import fs from "node:fs";
 
-export const ORDER = ["up", "funding", "down", "new"];
+export const ORDER = ["up", "week", "funding", "down", "new"];
 // due/draft: scheduled hand-made drafts (drafts/schedule.json), looked at after the lines; each goes through post_draft.mjs with all its checks
 export function tick({ config, load, now = () => new Date(), run, say = console.log, killPaths, due = () => [], draft = () => 0 }) {
   let code = 0;

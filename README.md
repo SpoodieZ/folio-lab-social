@@ -91,3 +91,6 @@ A one-off post lives in `drafts/<name>/` as `post.txt`, `card.png` and `alt.txt`
 
 ### Video drafts
 A draft folder may hold `video.mp4` (MP4, up to 50 MB) instead of `card.png`; it is uploaded in pieces and posted like any other draft. `alt.txt` stays as the description of the video and is not sent to X. With `reply.txt`, `reply.png` and `reply-alt.txt` in the folder, that reply (with the link; X bills a post with a link at $0.20) is posted under the video; the six video drafts have one. Test that X accepts a file without posting: `gh workflow run post-draft.yml -f draft=<name> -f upload_only=true`. The six `video-*` drafts are in `drafts/schedule.json` (Thursdays and Mondays 15:00 UTC, 22:00 Vietnam, 10 to 28 Dec 2026).
+
+## Tuyến "TXFLOW BY THE NUMBERS" (`week`) · đang BẬT từ 17/12/2026
+Mỗi thứ Ba từ 11:00 UTC (18:00 VN), một bài về tuần thứ Hai–Chủ nhật vừa xong: volume perp (ước tính từ nến 1 giờ của TxFlow), phí, open interest, TVL của bridge (DefiLlama). Nếu DefiLlama chưa có số Chủ nhật thì chờ; nếu dưới 95% market trả lời thì không đăng. Tắt: `lines.week.enabled` = false trong `config.json`. Chạy thử: `SOCIAL_MODE=dry node run.mjs week --force`.
