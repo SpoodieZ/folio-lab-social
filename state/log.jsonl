@@ -280,3 +280,5 @@
 {"at":"2026-12-19T08:31:18.422Z","line":"up","decision":"posted","reason":"post 2134204915589489009","numbers":{"listed":5,"top":26.26}}
 {"at":"2026-12-19T08:31:18.422Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-19T12:30:34.414Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
+{"at":"2026-12-19T13:30:56.943Z","line":"funding","decision":"posted","reason":"post 2134280322921746580","numbers":{"hi":27.821146799999998,"lo":-732.3593892000001,"listed":2}}
+{"at":"2026-12-19T13:30:56.943Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
