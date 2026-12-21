@@ -310,3 +310,4 @@
 {"at":"2026-12-21T15:00:45.285Z","line":"draft:video-4-fees","decision":"reply-posted","reason":"reply 2135027699215200494"}
 {"at":"2026-12-21T17:52:00.230Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2026-12-21T21:40:43.127Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
+{"at":"2026-12-21T22:59:58.776Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
