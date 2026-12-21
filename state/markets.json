@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-20T23:30:30.239Z",
+ "savedAt": "2026-12-21T04:00:33.844Z",
  "markets": [
   {
    "index": 1,
@@ -1542,6 +1542,12 @@
    "name": "INIT",
    "delisted": false,
    "everLive": true
+  },
+  {
+   "index": 258,
+   "name": "ORCL",
+   "delisted": false,
+   "everLive": true
   }
  ],
  "pending": [],
@@ -1594,6 +1600,14 @@
    ],
    "at": "2026-12-14T09:30:22.887Z",
    "postId": "2132407856867471599"
+  },
+  {
+   "kind": "new",
+   "names": [
+    "ORCL"
+   ],
+   "at": "2026-12-21T04:00:33.844Z",
+   "postId": "2134861569914016006"
   }
  ]
 }
