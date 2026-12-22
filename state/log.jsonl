@@ -320,3 +320,4 @@
 {"at":"2026-12-22T14:30:54.269Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-22T15:50:10.871Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2026-12-22T17:59:14.810Z","line":"week","decision":"skip","reason":"outside the posting window (11:00 UTC plus 360 min)"}
+{"at":"2026-12-22T18:00:42.338Z","line":"draft:epoch-10","decision":"posted","reason":"post 2135435373287473223"}
