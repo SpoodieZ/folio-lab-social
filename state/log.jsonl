@@ -313,3 +313,5 @@
 {"at":"2026-12-21T22:59:58.776Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
 {"at":"2026-12-22T09:01:04.731Z","line":"up","decision":"posted","reason":"post 2135299570938618153","numbers":{"listed":5,"top":12.01}}
 {"at":"2026-12-22T09:01:04.731Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-22T12:01:09.551Z","line":"week","decision":"posted","reason":"post 2135344889990709501","numbers":{"vol":548126134,"fees":160606,"oi":19308435,"tvl":47423327,"markets":239}}
+{"at":"2026-12-22T12:01:09.551Z","line":"week","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
