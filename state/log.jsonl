@@ -319,3 +319,4 @@
 {"at":"2026-12-22T14:30:54.269Z","line":"funding","decision":"posted","reason":"post 2135382574742794512","numbers":{"hi":121.6013268,"lo":-49.390281599999994,"listed":1}}
 {"at":"2026-12-22T14:30:54.269Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-22T15:50:10.871Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
+{"at":"2026-12-22T17:59:14.810Z","line":"week","decision":"skip","reason":"outside the posting window (11:00 UTC plus 360 min)"}
