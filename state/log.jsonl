@@ -333,3 +333,4 @@
 {"at":"2026-12-23T14:01:18.927Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-23T15:45:32.840Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2026-12-23T19:36:44.478Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
+{"at":"2026-12-23T21:18:50.248Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
