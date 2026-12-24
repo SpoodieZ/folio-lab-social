@@ -347,3 +347,4 @@
 {"at":"2026-12-24T15:01:10.723Z","line":"draft:video-5-risk","decision":"posted","reason":"post 2136114969754108364"}
 {"at":"2026-12-24T15:01:11.640Z","line":"draft:video-5-risk","decision":"reply-posted","reason":"reply 2136114973399044502"}
 {"at":"2026-12-24T15:39:29.400Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
+{"at":"2026-12-24T18:00:35.111Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
