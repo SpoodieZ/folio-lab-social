@@ -353,3 +353,5 @@
 {"at":"2026-12-24T22:14:32.865Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-25T04:00:33.238Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-25T08:30:29.974Z","line":"new","decision":"posted","reason":"delisted: post 2136379039484977538","numbers":{"listed":["LAB"]}}
+{"at":"2026-12-25T09:01:08.981Z","line":"up","decision":"posted","reason":"post 2136386752982253793","numbers":{"listed":5,"top":22.78}}
+{"at":"2026-12-25T09:01:08.981Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
