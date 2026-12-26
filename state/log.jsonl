@@ -367,3 +367,4 @@
 {"at":"2026-12-26T08:00:51.715Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-26T12:00:33.136Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-26T13:30:43.854Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 38.8%, lowest negative -36.9% (needs 100% either way)","numbers":{"hi":38.8078512,"lo":-36.926203199999996}}
+{"at":"2026-12-26T14:00:59.093Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 10.9%, lowest negative -29.3% (needs 100% either way)","numbers":{"hi":10.95,"lo":-29.3274288}}
