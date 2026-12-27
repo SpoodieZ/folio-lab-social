@@ -382,3 +382,4 @@
 {"at":"2026-12-27T14:00:53.790Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 10.9%, lowest negative -38.0% (needs 100% either way)","numbers":{"hi":10.95,"lo":-37.9682052}}
 {"at":"2026-12-27T14:31:01.533Z","line":"funding","decision":"posted","reason":"post 2137194544454103141","numbers":{"hi":115.75612920000002,"lo":-7.6411728000000005,"listed":1}}
 {"at":"2026-12-27T14:31:01.533Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-27T15:16:56.483Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
