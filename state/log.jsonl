@@ -396,3 +396,4 @@
 {"at":"2026-12-28T15:00:43.909Z","line":"draft:video-6-full","decision":"reply-posted","reason":"reply 2137564408465301517"}
 {"at":"2026-12-28T16:30:31.650Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-28T18:56:54.092Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
+{"at":"2026-12-28T23:03:30.110Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
