@@ -392,3 +392,5 @@
 {"at":"2026-12-28T09:01:02.160Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-28T14:01:00.527Z","line":"funding","decision":"posted","reason":"post 2137549378218782791","numbers":{"hi":20.889972,"lo":-1017.5992679999999,"listed":3}}
 {"at":"2026-12-28T14:01:00.527Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-28T15:00:42.906Z","line":"draft:video-6-full","decision":"posted","reason":"post 2137564404489056729"}
+{"at":"2026-12-28T15:00:43.909Z","line":"draft:video-6-full","decision":"reply-posted","reason":"reply 2137564408465301517"}
