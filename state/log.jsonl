@@ -409,3 +409,4 @@
 {"at":"2026-12-29T14:00:51.918Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 15.4%, lowest negative -76.1% (needs 100% either way)","numbers":{"hi":15.4124316,"lo":-76.13526239999999}}
 {"at":"2026-12-29T14:33:33.717Z","line":"funding","decision":"error","reason":"market data did not load (only 0 markets)"}
 {"at":"2026-12-29T14:33:34.389Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
+{"at":"2026-12-29T15:00:55.034Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 21.3%, lowest negative -91.7% (needs 100% either way)","numbers":{"hi":21.348470400000004,"lo":-91.68837959999999}}
