@@ -403,3 +403,5 @@
 {"at":"2026-12-29T08:30:48.994Z","line":"up","decision":"error","reason":"Chrome did not start"}
 {"at":"2026-12-29T09:00:58.586Z","line":"up","decision":"posted","reason":"post 2137836260274081809","numbers":{"listed":5,"top":18.13}}
 {"at":"2026-12-29T09:00:58.586Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-29T12:01:15.051Z","line":"week","decision":"posted","reason":"post 2137881628269818271","numbers":{"vol":536785764,"fees":172053,"oi":18861752,"tvl":47239070,"markets":238}}
+{"at":"2026-12-29T12:01:15.051Z","line":"week","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
