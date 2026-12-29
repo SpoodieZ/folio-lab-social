@@ -414,3 +414,4 @@
 {"at":"2026-12-29T17:01:10.634Z","line":"down","decision":"posted","reason":"post 2137957106976239836","numbers":{"listed":5,"top":-7.52}}
 {"at":"2026-12-29T17:01:10.634Z","line":"down","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-29T18:00:41.026Z","line":"draft:epoch-11","decision":"posted","reason":"post 2137972082805776768"}
+{"at":"2026-12-29T18:52:34.014Z","line":"week","decision":"skip","reason":"outside the posting window (11:00 UTC plus 360 min)"}
