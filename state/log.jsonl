@@ -399,3 +399,4 @@
 {"at":"2026-12-28T23:03:30.110Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-28T23:23:27.896Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
 {"at":"2026-12-29T00:37:21.212Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
+{"at":"2026-12-29T05:30:30.160Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
