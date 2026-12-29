@@ -411,3 +411,5 @@
 {"at":"2026-12-29T14:33:34.389Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-29T15:00:55.034Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 21.3%, lowest negative -91.7% (needs 100% either way)","numbers":{"hi":21.348470400000004,"lo":-91.68837959999999}}
 {"at":"2026-12-29T16:29:47.824Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
+{"at":"2026-12-29T17:01:10.634Z","line":"down","decision":"posted","reason":"post 2137957106976239836","numbers":{"listed":5,"top":-7.52}}
+{"at":"2026-12-29T17:01:10.634Z","line":"down","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
