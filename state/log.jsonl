@@ -422,3 +422,5 @@
 {"at":"2026-12-30T02:30:30.436Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-30T03:00:35.222Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
 {"at":"2026-12-30T07:30:32.148Z","line":"new","decision":"error","reason":"TxFlow API request failed: perpMeta"}
+{"at":"2026-12-30T09:01:08.551Z","line":"up","decision":"posted","reason":"post 2138198690103730596","numbers":{"listed":5,"top":19.23}}
+{"at":"2026-12-30T09:01:08.551Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
