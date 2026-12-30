@@ -427,3 +427,4 @@
 {"at":"2026-12-30T09:30:31.385Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-30T14:00:54.145Z","line":"funding","decision":"posted","reason":"post 2138274127345856938","numbers":{"hi":19.4205696,"lo":-197.10000000000002,"listed":1}}
 {"at":"2026-12-30T14:00:54.145Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-30T16:00:28.653Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
