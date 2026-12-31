@@ -436,3 +436,4 @@
 {"at":"2026-12-31T08:31:14.427Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-31T11:00:36.518Z","line":"new","decision":"posted","reason":"new: post 2138591142820090006","numbers":{"listed":["SNDK"]}}
 {"at":"2026-12-31T12:00:36.730Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
+{"at":"2026-12-31T14:01:09.847Z","line":"funding","decision":"skip","reason":"nothing notable: highest positive APR 20.3%, lowest negative -42.0% (needs 100% either way)","numbers":{"hi":20.342033999999998,"lo":-42.0070908}}
