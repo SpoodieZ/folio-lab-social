@@ -434,3 +434,4 @@
 {"at":"2026-12-31T00:00:37.728Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
 {"at":"2026-12-31T08:31:14.427Z","line":"up","decision":"posted","reason":"post 2138553553149112495","numbers":{"listed":5,"top":39.98}}
 {"at":"2026-12-31T08:31:14.427Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-31T11:00:36.518Z","line":"new","decision":"posted","reason":"new: post 2138591142820090006","numbers":{"listed":["SNDK"]}}
