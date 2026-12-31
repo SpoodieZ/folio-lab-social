@@ -443,3 +443,4 @@
 {"at":"2026-12-31T16:20:38.893Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2026-12-31T17:01:02.669Z","line":"down","decision":"posted","reason":"post 2138681849215889438","numbers":{"listed":5,"top":-11.69}}
 {"at":"2026-12-31T17:01:02.669Z","line":"down","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
+{"at":"2026-12-31T20:32:49.974Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
