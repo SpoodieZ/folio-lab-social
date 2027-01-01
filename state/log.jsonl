@@ -453,3 +453,4 @@
 {"at":"2027-01-01T14:30:42.606Z","line":"funding","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2027-01-01T16:37:41.820Z","line":"up","decision":"skip","reason":"outside the posting window (08:00 UTC plus 240 min)"}
 {"at":"2027-01-01T20:30:24.255Z","line":"new","decision":"error","reason":"TxFlow API request failed: marketTags"}
+{"at":"2027-01-01T20:52:56.720Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
