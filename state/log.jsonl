@@ -445,3 +445,5 @@
 {"at":"2026-12-31T17:01:02.669Z","line":"down","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
 {"at":"2026-12-31T20:32:49.974Z","line":"funding","decision":"skip","reason":"outside the posting window (13:00 UTC plus 150 min)"}
 {"at":"2026-12-31T21:51:33.731Z","line":"down","decision":"skip","reason":"outside the posting window (16:00 UTC plus 240 min)"}
+{"at":"2027-01-01T08:30:53.156Z","line":"up","decision":"posted","reason":"post 2138915851734782178","numbers":{"listed":5,"top":7.96}}
+{"at":"2027-01-01T08:30:53.156Z","line":"up","decision":"no-reply","reason":"reply mode is none: add the link by hand if you want it"}
